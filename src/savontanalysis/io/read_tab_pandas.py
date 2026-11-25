@@ -13,7 +13,7 @@ def main(mapping_path, header=None):
     try:
         data = pd.read_csv(mapping_path, delimiter="\t", header=header)
     except FileNotFoundError as _:
-        print("abundance file not found, "
+        print("file not found, "
               "did you give the right input directory?")
         return None
 

@@ -1,5 +1,6 @@
 import gzip
 
+from pathlib import Path
 
 def main(fasta_path):
     """
@@ -8,15 +9,10 @@ def main(fasta_path):
     :return: List of strings containing the contents of the file.
     None if it could not be read
     """
-    try:
-        if fasta_path.endswith(".gz"):
-            with gzip.open(fasta_path, "rt") as f:
-                fasta = f.readlines()
-        else:
-            with open(fasta_path, "r") as f:
-                fasta = f.readlines()
-    except FileNotFoundError as _:
-        print("abundance file not found, "
-              "did you give the right input directory?")
-        return None
-    return fasta
+    p = Path(fasta_path)
+    if p.suffix == ".gz":
+        with gzip.open(p, "rt") as f:
+            return f.readlines()
+    with open(p, "r") as f:
+        return f.readlines()
+

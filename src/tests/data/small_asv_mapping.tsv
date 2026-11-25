@@ -1,0 +1,14 @@
+asv_header	depth	alignment_identity	number_mismatches	tax_id	species	genus	family	order	class	phylum	clade	superkingdom	reference
+final_asv_0_depth_9085	9085	100.00	0	PR2_U70715	Bathycoccus prasinos:plas	Mamiellales:plas	Mamiellophyceae:plas	Chlorophyta X:plas	Chlorophyta:plas	Archaeplastida:plas		Eukaryota:plas	PR2_U70715.1.1485_U
+final_asv_1_depth_7767	7767	99.86	2	AY697880	uncultured Glaciecola sp.	Glaciecola	Alteromonadaceae	Enterobacterales	Gammaproteobacteria	Pseudomonadota		Bacteria	AY697880.1.1504
+final_asv_2_depth_6559	6559	99.66	5	AY386344	marine gamma proteobacterium HTCC2188	Pseudohongiella	Pseudohongiellaceae	Pseudomonadales	Gammaproteobacteria	Pseudomonadota		Bacteria	AY386344.1.1508
+final_asv_2_depth_6559	6559	99.66	5	FR684261	uncultured marine bacterium	Pseudohongiella	Pseudohongiellaceae	Pseudomonadales	Gammaproteobacteria	Pseudomonadota		Bacteria	FR684261.1.1500
+final_asv_3_depth_4997	4997	100.00	0	GQ369962	Planktomarina temperata RCA23	Planktomarina	Paracoccaceae	Rhodobacterales	Alphaproteobacteria	Pseudomonadota		Bacteria	GQ369962.1.1441
+final_asv_3_depth_4997	4997	100.00	0	EU795166	uncultured bacterium 2.6_A9	Planktomarina	Paracoccaceae	Rhodobacterales	Alphaproteobacteria	Pseudomonadota		Bacteria	EU795166.21825.23224
+final_asv_4_depth_4656	4656	100.00	0	AATR01000002	Rhodobacterales bacterium HTCC2255	Amylibacter	Paracoccaceae	Rhodobacterales	Alphaproteobacteria	Pseudomonadota		Bacteria	AATR01000002.62184.63630
+final_asv_5_depth_4553	4553	99.79	3	PR2_FJ002183	Halamphora coffeaeformis:plas	Naviculales:plas	Bacillariophyceae:plas	Gyrista:plas	Stramenopiles:plas	TSAR:plas		Eukaryota:plas	PR2_FJ002183.1.1431_U
+final_asv_6_depth_3551	3551	100.00	0	AY794144	uncultured proteobacterium	Sulfitobacter	Paracoccaceae	Rhodobacterales	Alphaproteobacteria	Pseudomonadota		Bacteria	AY794144.1.1466
+final_asv_7_depth_2603	2603	99.05	14	KF799559	uncultured bacterium	Oleispira	Saccharospirillaceae	Pseudomonadales	Gammaproteobacteria	Pseudomonadota		Bacteria	KF799559.1.1503
+final_asv_8_depth_2508	2508	99.86	2	FR684473	uncultured marine bacterium	RS62 marine group	Comamonadaceae	Burkholderiales	Gammaproteobacteria	Pseudomonadota		Bacteria	FR684473.1.1498
+final_asv_9_depth_2373	2373	100.00	0	FJ436732	Lentibacter algarum	Lentibacter	Paracoccaceae	Rhodobacterales	Alphaproteobacteria	Pseudomonadota		Bacteria	FJ436732.1.1375
+final_asv_10_depth_2085	2085	99.93	1	HQ242395	uncultured cyanobacterium	Incertae Sedis	Incertae Sedis	Chloroplast	Cyanobacteriia	Cyanobacteriota		Bacteria	HQ242395.1.1453

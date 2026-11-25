@@ -89,10 +89,8 @@ def calculate_informative_perc(col):
     :return: returns the informative percentage of the column
     """
     UNASSIGNED = [
-        r"UNCLASSIFIED",
-        r"UNKNOWN",
-        r"\bX{1,2}\b",  # X or XX
-        r"Incertae[ _]Sedis",
+        r"(?i:unclassified|unknown|incertae[ _]sedis)",
+        r"[ _]X+$",
     ]
     UNASSIGNED_PATTERN = "|".join(UNASSIGNED)
     return calculate_perc(col, UNASSIGNED_PATTERN)
@@ -109,4 +107,4 @@ def calculate_perc(col, pattern, na=True):
     n = len(col)
     assignment_perc = (n - col.str.contains(
         pattern, na=na, regex=True).sum()) / n * 100
-    return assignment_perc
+    return round(float(assignment_perc), 1)

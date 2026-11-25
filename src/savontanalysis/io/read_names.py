@@ -15,10 +15,8 @@ def main(names_path):
         names=["id", "name", "classification", "type", "_"],
         dtype="string",
     )
-
     df = df.drop(columns="_")
     df = df.apply(lambda col: col.str.strip())
     df = df.replace("", pd.NA)
-
     return df
 

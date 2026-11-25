@@ -63,7 +63,10 @@ def get_count(asvs):
     """
     total = 0
     for depth in asvs:
-        depth_int = int(depth.split("-")[-1])
+        if "-" in depth:
+            depth_int = int(depth.split("-")[-1])
+        else:
+            depth_int = int(depth.split("_")[-1])
         total += depth_int
     return total
 

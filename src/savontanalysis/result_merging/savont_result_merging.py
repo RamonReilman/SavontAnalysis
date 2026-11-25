@@ -1,3 +1,5 @@
+from matplotlib.colors import same_color
+
 from savontanalysis.analysis import savont_abundance_calc
 from savontanalysis.io import read_tab_pandas
 from savontanalysis.result_merging import tie_breaking_system
@@ -16,6 +18,7 @@ def register(subparsers):
     p.add_argument("--asv_directory", required=True)
     p.add_argument("--classify_directories", nargs="+",
                    help="List of savont classify directories", required=True)
+    p.add_argument("--output", default="./testoutput.tsv")
 
 
 def run(args):
@@ -28,16 +31,16 @@ def run(args):
     if len(args.classify_directories) > 0:
         for classify_dir in args.classify_directories:
             asv_mappings.append(read_tab_pandas.main(
-                f"{classify_dir}/asv_mappings.tsv"))
+                f"{classify_dir}/asv_mappings.tsv", header=0))
 
     asv_mapping = pd.concat(asv_mappings)
 
     feature_table = read_tab_pandas.main(
-        f"{args.asv_directory}/feature-table.tsv")
+        f"{args.asv_directory}/feature-table.tsv", header=0)
     asv_mapping = asv_mapping.fillna("")
     create_lineage(asv_mapping)
     final_assignments = read_tab_pandas.main(
-        f"{args.asv_directory}/final_assignments.tsv")
+        f"{args.asv_directory}/final_assignments.tsv", header=0)
 
     resolved_lineages = tie_breaking_system.main(asv_mapping)
     clean_lineages_list = clean_lineages(resolved_lineages)
@@ -54,10 +57,19 @@ def run(args):
 
             abundance = round(lineage_abundancies[sample][lineage], 6)
             col.append(abundance)
+        if len(lineage_abundancies.keys()) > 1:
+            df[sample] = pd.Series(col)
+        else:
+            df.insert(loc = 0,
+                      column = "abundance",
+                      value = pd.Series(col))
 
-        df[sample] = pd.Series(col)
-    df = df.sort_values(by=df.columns[-1], ascending=False)
-    df.to_csv("./testoutput.tsv", sep="\t", index=False)
+    if len(lineage_abundancies.keys()) > 1:
+        df = df.sort_values(by=df.columns[-1], ascending=False)
+    else:
+        df = df.sort_values(by=df.columns[0], ascending=False)
+
+    df.to_csv(args.output, sep="\t", index=False)
 
 
 def create_lineage(df):
