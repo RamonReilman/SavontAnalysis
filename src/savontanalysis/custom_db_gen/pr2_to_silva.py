@@ -29,13 +29,11 @@ def run(args):
     :param args: args from the command line
     :return: -
     """
-    if dir_check.main(args.output_dir) is False:
-        return
+    dir_check.main(args.output_dir)
     pr2_fasta = read_fasta.main(args.pr2_fasta)
     pr2_information = read_pr2_merged.main(args.pr2_information)
 
-    if pr2_fasta is None or pr2_information is None:
-        return
+
 
     fasta_data, tax_map = process_fasta(pr2_fasta, pr2_information)
     taxmap = pd.DataFrame(tax_map,

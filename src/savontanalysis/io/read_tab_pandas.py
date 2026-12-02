@@ -9,12 +9,4 @@ def main(mapping_path, header=None):
     :return: Pandas dataframe containing the file,
     None if it could not be read.
     """
-    print(mapping_path)
-    try:
-        data = pd.read_csv(mapping_path, delimiter="\t", header=header)
-    except FileNotFoundError as _:
-        print("file not found, "
-              "did you give the right input directory?")
-        return None
-
-    return data
+    return pd.read_csv(mapping_path, delimiter="\t", header=header)

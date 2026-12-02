@@ -5,6 +5,7 @@ import logging
 from pandas.errors import EmptyDataError, ParserError
 
 from savontanalysis.analysis import basic_overview, assignment_overview, richness_overview
+from savontanalysis.exceptions import SavontAnalysisErrors
 from savontanalysis.taxonomy import profile2CAMI
 from savontanalysis.custom_db_gen import custom_db_gen, pr2_to_silva
 from savontanalysis.db_merging import db_merge
@@ -55,6 +56,6 @@ def main(argv=None):
                 "richness_overview": richness_overview.run}
     try:
         dispatch[args.type](args)
-    except (OSError, EmptyDataError, ParserError) as exc:
+    except (SavontAnalysisErrors ,OSError, EmptyDataError, ParserError) as exc:
         logger.error(exc)
 

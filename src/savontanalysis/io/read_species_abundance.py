@@ -1,4 +1,5 @@
 import pandas as pd
+from pathlib import Path
 
 
 def main(input_dir):
@@ -9,15 +10,14 @@ def main(input_dir):
     :return: Pandas dataframe of the species_abundance file,
     None if it could not be read
     """
-    try:
-        data = pd.read_csv(f"{input_dir}/species_abundance.tsv",
-                           delimiter="\t")
-    except FileNotFoundError as e:
-        print("Species abundance file not found, "
-              "did you give the right input directory?")
-        return None
-    except NotADirectoryError as e:
-        print(f"Input directory: {input_dir}, is not a directory")
-        return None
+    inp = Path(input_dir)
+    if not inp.is_dir():
+        raise NotADirectoryError(f"Input directory does not exist: {inp}")
+    target = inp / "species_abundance.tsv"
+    if not target.exists():
+        raise FileNotFoundError(
+            f"No species_abundance.tsv in {inp} — did savont classify finish?"
+        )
+    return pd.read_csv(target, delimiter="\t")
 
     return data

@@ -1,53 +1,49 @@
+# TODO: Split into different functions
+# TODO: Check if still works after
+# TODO: WRITE Documentation for it
 import pandas as pd
 from pandas import DataFrame
 import glob
-from savontanalysis.io import read_species_abundance, write_profile, read_abundance_table, read_nanosim_ab
+
+from savontanalysis.exceptions import SavontAnalysisErrors
+from savontanalysis.io import (read_species_abundance, write_profile,
+                               read_abundance_table, read_nanosim_ab)
 import re
 from savontanalysis.taxonomy.database import TaxonomyDB
 
+
 def register(subparser):
-    p = subparser.add_parser("profile2CAMI", help="Generates a names2taxid file using taxonkit")
+    """
+    Registers the right CLI arguments for this submodule
+    :param subparser: Subparser given by CLI.py
+    :return: None
+    """
+    p = subparser.add_parser("profile2CAMI", help="Generates a names2taxid "
+                                                  "file using taxonkit")
     p.add_argument("--input_dir", required=True)
     p.add_argument("--output_dir", default="./")
-    p.add_argument("--tool", help = "tool used to generate file", required = True, choices = ["savont", "wf-16s", "nanosim"])
-    p.add_argument("--sampleID", help = "Name the sampleID in the header", required = True)
-
+    p.add_argument("--tool", help="tool used to generate file",
+                   required=True, choices=["savont", "wf-16s", "nanosim"])
+    p.add_argument("--sampleID", help="Name the sampleID in the header",
+                   required=True)
 
 
 def run(args):
+    """
+
+    :param args:
+    :return:
+    """
     db = TaxonomyDB("~/.local/share/tax.db")
+    species_abundance = read_species_abundance.main(args.input_dir)
     if args.tool == "savont":
-        species_abundance = read_species_abundance.main(args.input_dir)
-        print(species_abundance)
-        if species_abundance is None:
-            return
         build_output_savont(args, db, species_abundance)
     elif args.tool == "wf-16s":
-        species_abundance = read_abundance_table.main(args.input_dir)
-        if species_abundance is None:
-            return
         build_output_wf16s(args, db, species_abundance)
     else:
         new_df = {"percentage": [],}
         abundance = read_nanosim_ab.main(args.input_dir)
-        for row in abundance.itertuples(index = False):
-            tax_id = row[0]
-            abundance = row[1]
-            new_df["percentage"].append(abundance / 100)
-            taxon = db.fetch_with_id(tax_id)
-            parent_id = taxon[1]
-
-            while parent_id is not None:
-                if taxon[3] not in new_df:
-                    new_df[taxon[3]] = []
-
-                new_df[taxon[3]].append(taxon[2])
-
-                taxon = db.fetch_with_id(parent_id)
-                parent_id = taxon[1]
-            if taxon[3] not in new_df:
-                new_df[taxon[3]] = []
-            new_df[taxon[3]].append(taxon[2])
+        build_output_nanosim(abundance, db, new_df)
 
         ground_truth_abundances = pd.DataFrame(new_df)
         colnames = ground_truth_abundances.columns.to_list()
@@ -56,8 +52,35 @@ def run(args):
         write_profile.write(header + body, args.output_dir, f"ground_truth.profile")
 
 
+def build_output_nanosim(abundance, db, new_df):
+    for row in abundance.itertuples(index=False):
+        tax_id = row[0]
+        abundance = row[1]
+        new_df["percentage"].append(abundance / 100)
+        taxon = db.fetch_with_id(tax_id)
+        parent_id = taxon[1]
+
+        while parent_id is not None:
+            if taxon[3] not in new_df:
+                new_df[taxon[3]] = []
+
+            new_df[taxon[3]].append(taxon[2])
+
+            taxon = db.fetch_with_id(parent_id)
+            parent_id = taxon[1]
+        if taxon[3] not in new_df:
+            new_df[taxon[3]] = []
+        new_df[taxon[3]].append(taxon[2])
+
+
 def build_output_wf16s(args, db, species_abundance):
     ranks = ["superkingdom", "clade", "phylum", "class", "order", "family", "genus", "species"]
+    if "tax" not in species_abundance.columns:
+        raise SavontAnalysisErrors(
+            f"Expected 'tax' column in the species abundance table. \n"
+            f"Found: {list(species_abundance.columns)} \n"
+            f"Make sure `--input_dir` points towards to wf-16s output."
+        )
     n_ranks = len(species_abundance["tax"].str.split(";")[0])
     ranks = ranks[0:n_ranks]
 
@@ -65,7 +88,6 @@ def build_output_wf16s(args, db, species_abundance):
     counts = species_abundance.iloc[:, 1]
     species_abundance["percentage"] = counts / counts.sum()
     species_abundance.drop(["tax", "clade", "total"], inplace=True, axis=1)
-    print(species_abundance)
     header = build_header(args.sampleID, ranks)
     ranks.pop(ranks.index("clade"))
     ranks.reverse()

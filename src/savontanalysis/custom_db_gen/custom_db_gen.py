@@ -1,6 +1,8 @@
 # TODO split things up into smaller functions
 # TODO put the writing of files into IO functions
 from typing import Any, Callable
+
+from savontanalysis.exceptions import SavontAnalysisErrors
 from savontanalysis.taxonomy.database import TaxonomyDB
 from savontanalysis.io import dir_check, read_tab_pandas
 
@@ -29,14 +31,17 @@ def run(args):
     """
     cache = {}
 
-    if dir_check.main(args.output_dir) is False:
-        return None
+    dir_check.main(args.output_dir)
     rank_lookup = None
     if args.tax_file is not None:
         tax_file = read_tab_pandas.main(args.tax_file, header=None).dropna(axis = 1, how = "all")
-        print(tax_file)
-        tax_file.columns = ["lineage", "taxid", "rank", "version"]
+        if len(tax_file.columns) != 4:
+            raise SavontAnalysisErrors(
+                f"Tax file {args.tax_file} not like expected.\n"
+                f"Expected tax file 'tax_slv_ssu_V.txt' (V == version)"
+            )
 
+        tax_file.columns = ["lineage", "taxid", "rank", "version"]
         rank_lookup = dict(zip(tax_file["lineage"], tax_file["rank"]))
 
 
