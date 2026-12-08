@@ -4,7 +4,7 @@ import logging
 
 from pandas.errors import EmptyDataError, ParserError
 
-from savontanalysis.analysis import basic_overview, assignment_overview, richness_overview
+from savontanalysis.analysis import basic_overview, assignment_overview, richness_overview, loss_overview
 from savontanalysis.exceptions import SavontAnalysisErrors
 from savontanalysis.taxonomy import profile2CAMI
 from savontanalysis.custom_db_gen import custom_db_gen, pr2_to_silva
@@ -32,6 +32,7 @@ def setup_cli():
     savont_result_merging.register(subparsers)
     assignment_overview.register(subparsers)
     richness_overview.register(subparsers)
+    loss_overview.register(subparsers)
 
     return parser.parse_args()
 
@@ -53,7 +54,8 @@ def main(argv=None):
                 "PR2Transform": pr2_to_silva.run,
                 "savont_result_merger": savont_result_merging.run,
                 "assignment_overview": assignment_overview.run,
-                "richness_overview": richness_overview.run}
+                "richness_overview": richness_overview.run,
+                "loss_overview": loss_overview.run}
     try:
         dispatch[args.type](args)
     except (SavontAnalysisErrors ,OSError, EmptyDataError, ParserError) as exc:
