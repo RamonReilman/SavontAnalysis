@@ -59,24 +59,35 @@ def run(args):
 
     for rank in taxonomic_ranks:
         dir_check.main(f"{args.output}/{rank}/")
-        a, b, only_a, only_b, shared_1, shared_2 = get_sets_for_col(abundance_1, abundance_2, rank, "abundance")
+        a, b, only_a, only_b, shared_1, shared_2 = get_sets_for_col(
+            abundance_1, abundance_2, rank, "abundance")
 
-        fig_indiv_unique = create_unique_lineages(only_a, only_b, "abundance", args.names, "unique individual lineage abundance")
-        fig_indiv_cum = create_cumulative_abundance(only_a, only_b,
-                                            "abundance", args.names, "cumulative unique individual lineage abundance")
+        fig_indiv_unique = create_unique_lineages(
+            only_a, only_b, "abundance",
+            args.names, "unique individual lineage abundance")
 
-        fig_shared_unique = create_unique_lineages(shared_1, shared_2, "abundance", args.names,
-                                                   "unique shared lineage abundance")
-        fig_shared_cum = create_cumulative_abundance(shared_1, shared_2, "abundance",
-                                                     args.names, "cumulative shared lineage abundance")
+        fig_indiv_cum = create_cumulative_abundance(
+            only_a, only_b, "abundance",
+            args.names, "cumulative unique individual lineage abundance")
 
-        fig_indiv_unique.write_image(f"{args.output}/{rank}/unique_indiv_lineages_abundances.svg")
-        fig_indiv_cum.write_image(f"{args.output}/{rank}/cumulative_indiv_abundances.svg")
+        fig_shared_unique = create_unique_lineages(
+            shared_1, shared_2,
+            "abundance", args.names,
+            "unique shared lineage abundance")
 
-        fig_shared_unique.write_image(f"{args.output}/{rank}/unique_shared_lineages_abundances.svg")
-        fig_shared_cum.write_image(f"{args.output}/{rank}/cumulative_shared_abundances.svg")
+        fig_shared_cum = create_cumulative_abundance(
+            shared_1, shared_2, "abundance",
+            args.names, "cumulative shared lineage abundance")
 
+        fig_indiv_unique.write_image(
+            f"{args.output}/{rank}/unique_indiv_lineages_abundances.svg")
+        fig_indiv_cum.write_image(
+            f"{args.output}/{rank}/cumulative_indiv_abundances.svg")
 
+        fig_shared_unique.write_image(
+            f"{args.output}/{rank}/unique_shared_lineages_abundances.svg")
+        fig_shared_cum.write_image(
+            f"{args.output}/{rank}/cumulative_shared_abundances.svg")
 
         fig, ax = create_venn(a, b, args.names)
         fig.savefig(f"{args.output}/{rank}/venn.svg",
@@ -98,12 +109,16 @@ def get_sets_for_col(abundance_1, abundance_2, column1, column2):
           f"{round(abundance_weighted_overlap, 2)}%")
 
     a, b = get_sets(abundance_1, abundance_2, column1)
-    only_a = g1[g1[column1].isin(a - b)].rename(columns={"abundance_g1": column2})
-    only_b = g2[g2[column1].isin(b - a)].rename(columns={"abundance_g2": column2})
+    only_a = (g1[g1[column1].isin(a - b)]
+              .rename(columns={"abundance_g1": column2}))
+    only_b = (g2[g2[column1].isin(b - a)]
+              .rename(columns={"abundance_g2": column2}))
 
     shared = g1.merge(g2, on=column1, how="inner")
-    shared_1 = shared[[column1, "abundance_g1"]].rename(columns={"abundance_g1": column2})
-    shared_2 = shared[[column1, "abundance_g2"]].rename(columns={"abundance_g2": column2})
+    shared_1 = (shared[[column1, "abundance_g1"]]
+                .rename(columns={"abundance_g1": column2}))
+    shared_2 = (shared[[column1, "abundance_g2"]]
+                .rename(columns={"abundance_g2": column2}))
     return a, b, only_a, only_b, shared_1, shared_2
 
 
