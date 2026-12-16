@@ -1,0 +1,8 @@
+	metrics	abundance
+0	rel > 0	361.0
+1	rel > 0.1	158.0
+2	rel > 1	18.0
+3	rel > 5	0.0
+4	rare_species rel < 1, reads >= 10	343.0
+5	exp_shannon	124.00179832269757
+6	inverse_simpson	59.6817374328148
