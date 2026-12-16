@@ -64,28 +64,28 @@ def run(args):
 
         fig_indiv_unique = create_unique_lineages(
             only_a, only_b, "abundance",
-            args.names, "unique individual lineage abundance")
+            args.names, f"unique individual {rank} abundance")
 
         fig_indiv_cum = create_cumulative_abundance(
             only_a, only_b, "abundance",
-            args.names, "cumulative unique individual lineage abundance")
+            args.names, f"cumulative unique individual {rank} abundance")
 
         fig_shared_unique = create_unique_lineages(
             shared_1, shared_2,
             "abundance", args.names,
-            "unique shared lineage abundance")
+            f"unique shared {rank} abundance")
 
         fig_shared_cum = create_cumulative_abundance(
             shared_1, shared_2, "abundance",
-            args.names, "cumulative shared lineage abundance")
+            args.names, f"cumulative shared {rank} abundance")
 
         fig_indiv_unique.write_image(
-            f"{args.output}/{rank}/unique_indiv_lineages_abundances.svg")
+            f"{args.output}/{rank}/unique_indiv_{rank}_abundances.svg")
         fig_indiv_cum.write_image(
             f"{args.output}/{rank}/cumulative_indiv_abundances.svg")
 
         fig_shared_unique.write_image(
-            f"{args.output}/{rank}/unique_shared_lineages_abundances.svg")
+            f"{args.output}/{rank}/unique_shared_{rank}_abundances.svg")
         fig_shared_cum.write_image(
             f"{args.output}/{rank}/cumulative_shared_abundances.svg")
 

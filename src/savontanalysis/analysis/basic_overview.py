@@ -47,6 +47,8 @@ def run(args):
     col_names = list(species_abundance.columns)
     final_col = col_names.index("superkingdom")
     sample_list = col_names[final_col + 1::]
+    if len(sample_list) == 0:
+        sample_list = [col_names[0]]
 
     if args.db == "silva":
         cols = species_abundance["species"].str.split(" ", n=1, expand=True)
@@ -54,7 +56,7 @@ def run(args):
 
     fig_rel_ab = relative_abundance.create_abundance_plot(species_abundance,
                                                           args.taxonomic_rank,
-                                                          args.top)
+                                                          args.top, sample_list)
     write_plot.write(fig_rel_ab, args.output_dir, "abundance_plot.png")
 
     for sample in sample_list:
