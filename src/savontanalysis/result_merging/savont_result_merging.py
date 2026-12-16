@@ -1,7 +1,5 @@
-from matplotlib.colors import same_color
-
 from savontanalysis.analysis import savont_abundance_calc
-from savontanalysis.io import read_tab_pandas
+from savontanalysis.io import read_tab_pandas, dir_check
 from savontanalysis.result_merging import tie_breaking_system
 import pandas as pd
 
@@ -18,7 +16,7 @@ def register(subparsers):
     p.add_argument("--asv_directory", required=True)
     p.add_argument("--classify_directories", nargs="+",
                    help="List of savont classify directories", required=True)
-    p.add_argument("--output", default="./testoutput.tsv")
+    p.add_argument("--output", default="./output.tsv")
 
 
 def run(args):
@@ -28,8 +26,10 @@ def run(args):
     :return: Writes a TSV file containing the merged results
     """
     asv_mappings = []
+    dir_check.main(args.output)
     if len(args.classify_directories) > 0:
         for classify_dir in args.classify_directories:
+            print(classify_dir)
             asv_mappings.append(read_tab_pandas.main(
                 f"{classify_dir}/asv_mappings.tsv", header=0))
 

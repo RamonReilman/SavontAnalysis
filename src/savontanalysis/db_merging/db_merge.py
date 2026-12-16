@@ -1,8 +1,10 @@
 from typing import Any, Callable
 import pandas as pd
 from pandas import DataFrame
-
+from savontanalysis.exceptions import SavontAnalysisErrors
 from savontanalysis.io import read_fasta, read_taxmap, read_pr2_merged, dir_check
+
+
 def register(subparser):
     p = subparser.add_parser("mergeDB", help="Merge 2 reference databases into one")
     p.add_argument("--base_db", required=True, help = "Silva fast file")
@@ -11,20 +13,16 @@ def register(subparser):
     p.add_argument("--new_db_merged", required = True, help = "PR2 merged .xlsx file")
     p.add_argument("--output_dir", default="./")
 
+
 def run(args):
-    try:
-        check_supported_dbs(args)
-    except Exception as e:
-        print(e)
-        return None
-    if dir_check.main(args.output_dir) is False:
-        return None
+
+    check_supported_dbs(args)
+    dir_check.main(args.output_dir)
     fasta_base = read_fasta.main(args.base_db)
-    if fasta_base is None:
-        return None
 
     taxmap = read_taxmap.main(args.tax_map)
     PR2_information = read_pr2_merged.main(args.new_db_merged)
+
 
     headers, sequences = separate_headers_sequences(fasta_base)
     if len(headers) == 0 or len(sequences) == 0:
@@ -49,6 +47,7 @@ def run(args):
     taxmap = pd.concat([taxmap, new_taxmap], ignore_index=True)
 
     write_merged_db(args, headers, sequences, taxmap)
+
 
 def write_merged_db(args, headers: list[Any], sequences: list[Any], taxmap: DataFrame):
     taxmap.to_csv(f"{args.output_dir}/taxmap.txt", sep="\t", index=False)
@@ -192,6 +191,6 @@ def check_supported_dbs(args):
         else:
             valid = False
     if not valid:
-        raise Exception(f"Databases used in this run are not supported: {supported_db}")
+        raise SavontAnalysisErrors(f"Databases used in this run are not supported: {supported_db}")
     return True
 

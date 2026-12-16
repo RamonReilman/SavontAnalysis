@@ -5,10 +5,8 @@ import pandas as pd
 from pandas import DataFrame
 
 
-def create_abundance_plot(data, col_name, top):
-    col_names = list(data.columns)
-    final_col = col_names.index("superkingdom")
-    sample_list = col_names[final_col+1::]
+def create_abundance_plot(data, col_name, top, sample_list):
+
     melted = melt_data(col_name, data, sample_list)
     if top > 0:
         melted = filter_top(melted, col_name, top)

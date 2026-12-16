@@ -8,3 +8,4 @@ def main(merged_path):
     :return: Pandas dataframe of the file, None if it could not be read.
     """
     merged_file = pd.read_csv(merged_path,header=0, sep=",")
+    return merged_file

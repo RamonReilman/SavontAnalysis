@@ -3,12 +3,11 @@
 # TODO: WRITE Documentation for it
 import pandas as pd
 from pandas import DataFrame
-import glob
-
 from savontanalysis.exceptions import SavontAnalysisErrors
 from savontanalysis.io import (read_species_abundance, write_profile,
-                               read_abundance_table, read_nanosim_ab)
-import re
+                               read_abundance_table, read_nanosim_ab,
+                               dir_check)
+
 from savontanalysis.taxonomy.database import TaxonomyDB
 
 
@@ -34,6 +33,7 @@ def run(args):
     :param args:
     :return:
     """
+    dir_check.main(args.output_dir)
     db = TaxonomyDB("~/.local/share/tax.db")
     species_abundance = read_species_abundance.main(args.input_dir)
     if args.tool == "savont":
@@ -96,7 +96,6 @@ def build_output_wf16s(args, db, species_abundance):
 
 
 def build_output_savont(args, db: TaxonomyDB, species_abundance: DataFrame):
-    print(species_abundance)
     if "clade" in species_abundance.columns:
         species_abundance.drop(['clade'], inplace=True, axis=1)
 
@@ -107,7 +106,6 @@ def build_output_savont(args, db: TaxonomyDB, species_abundance: DataFrame):
         _ = col_names.pop(0)
     else:
 
-        print(col_names)
         sample_list = col_names[final_col + 1::]
 
     for i in range(0, len(sample_list)):
