@@ -65,6 +65,7 @@ savont-analyse basic_overview [-h] --input_dir INPUT_DIR [--output_dir OUTPUT_DI
 
 The first plot that gets generated is the abundance_plot.
 ![Abundance plot image](docs/outputs/basic_overview/abundance_plot.png)
+
 for all samples in `species_abundance`, this plot shows the `--top` most abundant classifications at the specified `--taxonomic rank`.
 
 The second plot that gets generated is a sunburst plot, in HTML. The following image is a large screenshot of this plot
